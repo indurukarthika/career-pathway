@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aerospace Engineer Career Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066CC;
+            --secondary: #001F3F;
+            --accent: #FF4136;
+            --bg: #000B1A;
+            --text: #FFFFFF;
+            --card: #001428;
+            --sky: #0066CC;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            background: linear-gradient(135deg, var(--bg) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            box-shadow: 
+                0 0 20px white,
+                100px 100px 1px white,
+                200px 50px 1px white,
+                300px 200px 1px white,
+                400px 150px 1px white,
+                500px 300px 1px white,
+                600px 100px 1px white,
+                700px 200px 1px white,
+                800px 150px 1px white,
+                900px 250px 1px white;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .header {
+            background: linear-gradient(45deg, var(--secondary), var(--bg));
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--sky);
+        }
+
+        .flight-path {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 45%, var(--sky) 46%, var(--sky) 54%, transparent 55%);
+            opacity: 0.1;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 4em;
+            color: var(--text);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px var(--sky);
+        }
+
+        .subtitle {
+            color: var(--sky);
+            font-size: 1.5em;
+            margin-top: 20px;
+            font-family: 'Space Mono', monospace;
+            text-shadow: 0 0 10px var(--sky);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                var(--sky) 30%,
+                var(--sky) 70%,
+                transparent 100%);
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px var(--sky);
+        }
+
+        .roadmap-step {
+            background: var(--card);
+            padding: 30px;
+            position: relative;
+            border: 1px solid var(--sky);
+            margin: 40px 0;
+            width: calc(50% - 50px);
+            box-shadow: 0 0 20px rgba(0, 102, 204, 0.1);
+            backdrop-filter: blur(5px);
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+        }
+
+        .roadmap-step:nth-child(odd) {
+            margin-right: auto;
+            transform: perspective(1000px) rotateY(5deg);
+        }
+
+        .roadmap-step:nth-child(even) {
+            margin-left: auto;
+            transform: perspective(1000px) rotateY(-5deg);
+            clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .roadmap-step::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: var(--sky);
+            top: 50%;
+            box-shadow: 0 0 10px var(--sky);
+        }
+
+        .roadmap-step:nth-child(odd)::after {
+            right: -40px;
+        }
+
+        .roadmap-step:nth-child(even)::after {
+            left: -40px;
+        }
+
+        .step-number {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--card);
+            border: 2px solid var(--sky);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5em;
+            color: var(--sky);
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            z-index: 2;
+            box-shadow: 0 0 15px var(--sky);
+        }
+
+        .step-number span {
+            transform: rotate(-45deg);
+        }
+
+        .roadmap-step:nth-child(odd) .step-number {
+            right: -80px;
+        }
+
+        .roadmap-step:nth-child(even) .step-number {
+            left: -80px;
+        }
+
+        h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8em;
+            color: var(--sky);
+            margin: 0 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--sky);
+            text-shadow: 0 0 5px var(--sky);
+        }
+
+        .skills {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skills li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(0, 102, 204, 0.1);
+            border-left: 2px solid var(--sky);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .skills li:hover {
+            transform: translateX(5px);
+            background: rgba(0, 102, 204, 0.2);
+        }
+
+        .skills li::before {
+            content: '✈️';
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tool-tag {
+            background: var(--secondary);
+            color: var(--sky);
+            padding: 8px 15px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9em;
+            border: 1px solid var(--sky);
+            box-shadow: 0 0 5px var(--sky);
+            clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+        }
+
+        .resources {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 102, 204, 0.1);
+            border: 1px solid var(--sky);
+        }
+
+        .resources-title {
+            font-family: 'Space Mono', monospace;
+            color: var(--sky);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 5px var(--sky);
+        }
+
+        .resources a {
+            color: var(--text);
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .resources a:hover {
+            color: var(--sky);
+            opacity: 1;
+            transform: translateX(10px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--secondary);
+            color: var(--text);
+            font-family: 'Space Mono', monospace;
+            border-top: 3px solid var(--sky);
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .container {
+                padding: 0 40px;
+            }
+
+            .timeline-line {
+                left: 30px;
+            }
+
+            .roadmap-step {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+                transform: none !important;
+            }
+
+            .step-number {
+                left: -45px !important;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+
+            .roadmap-step::after {
+                left: -30px !important;
+                width: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="header">
+        <div class="flight-path"></div>
+        <div class="header-content">
+            <h1>Aerospace Engineer<br>Career Roadmap</h1>
+            <p class="subtitle">REACHING FOR THE STARS</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="timeline-line"></div>
+        <div class="roadmap-step">
+            <div class="step-number"><span>01</span></div>
+            <h3>Foundation Sciences</h3>
+            <ul class="skills">
+                <li>Aerospace Mathematics</li>
+                <li>Physics & Mechanics</li>
+                <li>Fluid Dynamics</li>
+                <li>Thermodynamics</li>
+                <li>Materials Science</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">MATLAB</div>
+                <div class="tool-tag">Python</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">ESSENTIAL RESOURCES</div>
+                <a href="https://www.aiaa.org/" target="_blank">✈️ American Institute of Aeronautics and Astronautics</a>
+                <a href="https://www.nasa.gov/education" target="_blank">🚀 NASA Education</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number"><span>02</span></div>
+            <h3>Aerodynamics</h3>
+            <ul class="skills">
+                <li>Computational Fluid Dynamics</li>
+                <li>Wind Tunnel Testing</li>
+                <li>Flight Mechanics</li>
+                <li>Propulsion Systems</li>
+                <li>Aircraft Design</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">ANSYS Fluent</div>
+                <div class="tool-tag">OpenFOAM</div>
+                <div class="tool-tag">SolidWorks</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">AERODYNAMICS RESOURCES</div>
+                <a href="https://www.nasa.gov/aeroresearch" target="_blank">🛩️ NASA Aeronautics</a>
+                <a href="https://www.flightglobal.com/" target="_blank">✈️ Flight Global</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number"><span>03</span></div>
+            <h3>Spacecraft Systems</h3>
+            <ul class="skills">
+                <li>Orbital Mechanics</li>
+                <li>Space Propulsion</li>
+                <li>Satellite Systems</li>
+                <li>Space Environment</li>
+                <li>Mission Planning</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">STK</div>
+                <div class="tool-tag">GMAT</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">SPACE RESOURCES</div>
+                <a href="https://www.esa.int/Education" target="_blank">🛸 European Space Agency</a>
+                <a href="https://www.spacex.com/" target="_blank">🚀 SpaceX</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number"><span>04</span></div>
+            <h3>Structures & Materials</h3>
+            <ul class="skills">
+                <li>Structural Analysis</li>
+                <li>Composite Materials</li>
+                <li>Stress Analysis</li>
+                <li>Vibration & Acoustics</li>
+                <li>Fatigue & Fracture</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">NASTRAN</div>
+                <div class="tool-tag">Abaqus</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">STRUCTURAL RESOURCES</div>
+                <a href="https://www.asme.org/" target="_blank">🔧 American Society of Mechanical Engineers</a>
+                <a href="https://www.compositesworld.com/" target="_blank">🏗️ CompositesWorld</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number"><span>05</span></div>
+            <h3>Avionics & Control</h3>
+            <ul class="skills">
+                <li>Flight Control Systems</li>
+                <li>Navigation Systems</li>
+                <li>Embedded Systems</li>
+                <li>Sensor Integration</li>
+                <li>System Testing</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">LabVIEW</div>
+                <div class="tool-tag">Simulink</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">AVIONICS RESOURCES</div>
+                <a href="https://www.ieee.org/aerospace" target="_blank">🛫 IEEE Aerospace</a>
+                <a href="https://www.aviationtoday.com/" target="_blank">📡 Aviation Today</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number"><span>06</span></div>
+            <h3>Professional Development</h3>
+            <ul class="skills">
+                <li>PE License Preparation</li>
+                <li>Project Management</li>
+                <li>Aviation Regulations</li>
+                <li>Safety Standards</li>
+                <li>Technical Documentation</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">MS Project</div>
+                <div class="tool-tag">CATIA</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">PROFESSIONAL RESOURCES</div>
+                <a href="https://www.faa.gov/" target="_blank">✈️ Federal Aviation Administration</a>
+                <a href="https://www.rac.ca/" target="_blank">🛩️ Royal Aeronautical Society</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2024 Aerospace Engineer Career Roadmap. All rights reserved.
+    </div>
+</body>
+</html>

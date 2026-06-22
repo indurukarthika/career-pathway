@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #222;
+        }
+        .card {
+            width: 90%;
+            max-width: 470px;
+            background: linear-gradient(135deg, #00feba, #5b548a);
+            color: #fff;
+            margin: 100px auto 0;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+        .search {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .search input {
+            flex: 1;
+            padding: 10px 20px;
+            height: 50px;
+            border: none;
+            outline: none;
+            background: #ebfffc;
+            color: #555;
+            font-size: 18px;
+            border-radius: 25px;
+            margin-right: 10px;
+        }
+        .search button {
+            border: none;
+            outline: none;
+            background: #ebfffc;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+        }
+        .search button img {
+            width: 100%;
+            height: 100%;
+        }
+        .weather img {
+            width: 120px;
+            margin: 20px 0;
+        }
+        .weather h1 {
+            font-size: 60px;
+            font-weight: 500;
+        }
+        .weather h2 {
+            font-size: 40px;
+            font-weight: 400;
+            margin-top: -10px;
+        }
+        .details {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding: 0 20px;
+        }
+        .col {
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+        .col img {
+            width: 50px;
+            margin-right: 10px;
+        }
+        .humid, .wind {
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="Enter city name" spellcheck="false">
+            <button><img src="https://cdn3.iconfinder.com/data/icons/financial-28/16/v2_search-small-512.png"></button>
+        </div> 
+        <div class="weather">
+            <img src="https://cdn-icons-png.flaticon.com/512/8841/8841410.png" class="weather-icon">
+            <h1 class="temp">--°C</h1>
+            <h2 class="city">City Name</h2>
+            <div class="details">
+                <div class="col">
+                    <img src="https://cdn-icons-png.flaticon.com/512/9342/9342439.png">
+                    <div>
+                        <p class="humid">--%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3741/3741046.png">
+                    <div>
+                        <p class="wind">-- km/h</p>
+                        <p>Wind Speed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apikey = "375a58d481a1b20c9fbf9d254952b6e2";
+        const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+        const searchBox = document.querySelector(".search input");
+        const searchBtn = document.querySelector(".search button");
+        const weatherIcon = document.querySelector(".weather-icon");
+
+        async function checkWeather(city) {
+            try {
+                const response = await fetch(apiUrl + city + `&appid=${apikey}`);
+                if (!response.ok) {
+                    throw new Error("City not found");
+                }
+                const data = await response.json();
+
+                document.querySelector(".city").innerHTML = data.name;
+                document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+                document.querySelector(".humid").innerHTML = data.main.humidity + "%";
+                document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+
+                // Weather Icon Mapping
+                if (data.weather[0].main == "Clouds") {
+                    weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/1163/1163661.png";
+                } else if (data.weather[0].main == "Clear") {
+                    weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/869/869869.png";
+                } else if (data.weather[0].main == "Rain") {
+                    weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/1163/1163634.png";
+                } else if (data.weather[0].main == "Drizzle") {
+                    weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/1163/1163657.png";
+                } else if (data.weather[0].main == "Mist") {
+                    weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/1163/1163665.png";
+                }
+
+            } catch (error) {
+                alert("Invalid city name, please try again!");
+            }
+        }
+
+        searchBtn.addEventListener("click", () => {
+            checkWeather(searchBox.value);
+        });
+
+        // Default city weather on load
+        checkWeather("Bangalore");
+    </script>
+</body>
+</html>

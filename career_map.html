@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Map</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        .career-map {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .loading {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Your Career Map</h2>
+        <div id="careerMap" class="career-map">
+            <div class="loading">Generating your career map...</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+
+            if (!userData) {
+                document.getElementById('careerMap').innerHTML = '<p>No user data found. Please login again.</p>';
+                return;
+            }
+
+            try {
+                // Simulated AI request (replace with actual API call)
+                const response = await fetch('http://localhost:3000/api/generateCareerMap', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ interests: userData.interests, goals: userData.goals })
+                });
+
+                const data = await response.json();
+                document.getElementById('careerMap').innerHTML = `<pre>${JSON.stringify(data.careerMap, null, 2)}</pre>`;
+
+            } catch (error) {
+                document.getElementById('careerMap').innerHTML = '<p>Error generating career map. Please try again later.</p>';
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>

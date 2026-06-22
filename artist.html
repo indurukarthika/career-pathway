@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Engineer Career Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --secondary: #2C3E50;
+            --accent: #FFD700;
+            --bg: #1A1A1A;
+            --text: #FFFFFF;
+            --card: #2A2A2A;
+            --border: #444444;
+        }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            background-image: 
+                repeating-linear-gradient(45deg, 
+                    rgba(255, 107, 0, 0.05) 0px,
+                    rgba(255, 107, 0, 0.05) 2px,
+                    transparent 2px,
+                    transparent 8px
+                );
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--secondary), var(--bg));
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, 
+                    transparent 0%,
+                    rgba(255, 107, 0, 0.1) 25%,
+                    rgba(255, 107, 0, 0.1) 75%,
+                    transparent 100%
+                );
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 4.5em;
+            color: var(--text);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 3px 3px 0px var(--primary);
+            line-height: 1;
+        }
+
+        .subtitle {
+            color: var(--accent);
+            font-size: 1.5em;
+            margin-top: 20px;
+            font-family: 'Barlow Condensed', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .roadmap-step {
+            flex: 1 1 400px;
+            max-width: 450px;
+            background: var(--card);
+            padding: 30px;
+            position: relative;
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                100% calc(100% - 20px),
+                calc(100% - 20px) 100%,
+                0 100%
+            );
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.2);
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            background-image: linear-gradient(90deg, 
+                var(--primary) 0%,
+                var(--accent) 50%,
+                var(--primary) 100%
+            );
+        }
+
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 4em;
+            color: rgba(255, 107, 0, 0.2);
+            line-height: 1;
+        }
+
+        h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2em;
+            color: var(--primary);
+            margin: 0 0 25px 0;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            padding-right: 60px;
+        }
+
+        .skills {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skills li {
+            padding: 12px 15px;
+            color: var(--text);
+            background: rgba(255, 107, 0, 0.1);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            clip-path: polygon(
+                0 0,
+                calc(100% - 10px) 0,
+                100% 50%,
+                calc(100% - 10px) 100%,
+                0 100%
+            );
+        }
+
+        .skills li::before {
+            content: '▶';
+            color: var(--primary);
+            font-size: 0.8em;
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .tool-tag {
+            background: var(--secondary);
+            color: var(--accent);
+            padding: 8px 15px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.9em;
+            clip-path: polygon(
+                0 0,
+                calc(100% - 8px) 0,
+                100% 50%,
+                calc(100% - 8px) 100%,
+                0 100%
+            );
+            border: 1px solid var(--primary);
+        }
+
+        .resources {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 107, 0, 0.05);
+            border: 1px solid var(--border);
+            clip-path: polygon(
+                20px 0,
+                100% 0,
+                100% calc(100% - 20px),
+                calc(100% - 20px) 100%,
+                0 100%,
+                0 20px
+            );
+        }
+
+        .resources-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resources a {
+            color: var(--text);
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .resources a:hover {
+            color: var(--primary);
+            opacity: 1;
+            transform: translateX(10px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.9em;
+            background: var(--secondary);
+            border-top: 4px solid var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3em;
+            }
+
+            .roadmap-step {
+                flex: 1 1 100%;
+            }
+
+            .step-number {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>Civil Engineer<br>Career Roadmap</h1>
+            <p class="subtitle">BUILDING THE FUTURE, ONE STRUCTURE AT A TIME</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="roadmap-step">
+            <div class="step-number">01</div>
+            <h3>Foundation Engineering</h3>
+            <ul class="skills">
+                <li>Engineering Mathematics & Physics</li>
+                <li>Structural Mechanics</li>
+                <li>Soil Mechanics & Geology</li>
+                <li>Engineering Drawing & CAD</li>
+                <li>Materials Science</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">AutoCAD</div>
+                <div class="tool-tag">MATLAB</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">ESSENTIAL RESOURCES</div>
+                <a href="https://www.asce.org/" target="_blank">🏛️ American Society of Civil Engineers</a>
+                <a href="https://www.ice.org.uk/" target="_blank">🎓 Institution of Civil Engineers</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">02</div>
+            <h3>Structural Design</h3>
+            <ul class="skills">
+                <li>Reinforced Concrete Design</li>
+                <li>Steel Structure Analysis</li>
+                <li>Foundation Design</li>
+                <li>Seismic Engineering</li>
+                <li>Building Codes & Standards</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">ETABS</div>
+                <div class="tool-tag">SAP2000</div>
+                <div class="tool-tag">STAAD.Pro</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">DESIGN RESOURCES</div>
+                <a href="https://www.concrete.org/" target="_blank">🏗️ American Concrete Institute</a>
+                <a href="https://www.aisc.org/" target="_blank">🔧 American Institute of Steel Construction</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">03</div>
+            <h3>Construction Management</h3>
+            <ul class="skills">
+                <li>Project Planning & Scheduling</li>
+                <li>Cost Estimation & Budgeting</li>
+                <li>Construction Methods</li>
+                <li>Site Management</li>
+                <li>Quality Control</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">MS Project</div>
+                <div class="tool-tag">Primavera P6</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">MANAGEMENT RESOURCES</div>
+                <a href="https://www.pmi.org/" target="_blank">📋 Project Management Institute</a>
+                <a href="https://www.cmaanet.org/" target="_blank">👷 Construction Management Association</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">04</div>
+            <h3>Environmental Engineering</h3>
+            <ul class="skills">
+                <li>Environmental Impact Assessment</li>
+                <li>Water Resources Management</li>
+                <li>Waste Management</li>
+                <li>Sustainable Design</li>
+                <li>Green Building Standards</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">EPA Tools</div>
+                <div class="tool-tag">GIS</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">ENVIRONMENTAL RESOURCES</div>
+                <a href="https://www.epa.gov/" target="_blank">🌿 Environmental Protection Agency</a>
+                <a href="https://www.usgbc.org/" target="_blank">🌱 U.S. Green Building Council</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">05</div>
+            <h3>Transportation Engineering</h3>
+            <ul class="skills">
+                <li>Highway & Road Design</li>
+                <li>Traffic Analysis</li>
+                <li>Transportation Planning</li>
+                <li>Bridge Engineering</li>
+                <li>Pavement Design</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">Civil 3D</div>
+                <div class="tool-tag">MicroStation</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">TRANSPORTATION RESOURCES</div>
+                <a href="https://www.transportation.org/" target="_blank">🛣️ AASHTO</a>
+                <a href="https://www.fhwa.dot.gov/" target="_blank">🚗 Federal Highway Administration</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">06</div>
+            <h3>Professional Development</h3>
+            <ul class="skills">
+                <li>PE License Preparation</li>
+                <li>Project Management</li>
+                <li>Leadership Skills</li>
+                <li>Contract Management</li>
+                <li>Business Development</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">BIM 360</div>
+                <div class="tool-tag">Procore</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">PROFESSIONAL RESOURCES</div>
+                <a href="https://ncees.org/" target="_blank">📜 NCEES PE Exam</a>
+                <a href="https://www.nspe.org/" target="_blank">👔 National Society of Professional Engineers</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2024 Civil Engineer Career Roadmap. All rights reserved.
+    </div>
+</body>
+</html>

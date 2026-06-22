@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Career Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f3f8;
+            margin: 0;
+            padding: 0;
+            color: #2c3e50;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.05) 0px,
+                rgba(255,255,255,0.05) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+        }
+
+        h1 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2.5em;
+            margin: 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .roadmap-step {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .roadmap-step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            font-family: 'IBM Plex Mono', monospace;
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .roadmap-step h3 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-top: 15px;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .skill-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .skill-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li::before {
+            content: '▹';
+            color: #3498db;
+            margin-right: 10px;
+        }
+
+        .resources {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .resources a {
+            color: #3498db;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .resources a:hover {
+            color: #2c3e50;
+        }
+
+        .progress-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #f0f3f8;
+            border-radius: 0 0 15px 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            transition: width 0.3s ease;
+        }
+
+        .roadmap-step:hover .progress-bar {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Data Science Career Roadmap</h1>
+        <p>A data-driven path to becoming a Data Scientist</p>
+    </div>
+
+    <div class="container">
+        <div class="roadmap-step">
+            <div class="step-number">01</div>
+            <h3>Mathematics & Statistics</h3>
+            <ul class="skill-list">
+                <li>Linear Algebra and Calculus</li>
+                <li>Probability Theory</li>
+                <li>Statistical Analysis</li>
+                <li>Hypothesis Testing</li>
+                <li>Experimental Design</li>
+            </ul>
+            <div class="resources">
+                <a href="https://www.coursera.org/learn/mathematical-thinking" target="_blank">📊 Mathematics for ML (Coursera)</a>
+                <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank">📈 Khan Academy Statistics</a>
+            </div>
+            <div class="progress-indicator">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">02</div>
+            <h3>Programming Fundamentals</h3>
+            <ul class="skill-list">
+                <li>Python Programming</li>
+                <li>Data Structures</li>
+                <li>SQL & Databases</li>
+                <li>Version Control</li>
+                <li>Basic Algorithms</li>
+            </ul>
+            <div class="resources">
+                <a href="https://www.datacamp.com/tracks/python-programmer" target="_blank">💻 DataCamp Python Track</a>
+                <a href="https://www.codecademy.com/learn/learn-sql" target="_blank">🗄️ SQL Fundamentals</a>
+            </div>
+            <div class="progress-indicator">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">03</div>
+            <h3>Data Analysis Tools</h3>
+            <ul class="skill-list">
+                <li>Pandas & NumPy</li>
+                <li>Data Visualization</li>
+                <li>Jupyter Notebooks</li>
+                <li>Statistical Computing</li>
+                <li>Data Cleaning</li>
+            </ul>
+            <div class="resources">
+                <a href="https://pandas.pydata.org/docs/getting_started/" target="_blank">🐼 Pandas Tutorial</a>
+                <a href="https://matplotlib.org/stable/tutorials/" target="_blank">📊 Data Viz Guide</a>
+            </div>
+            <div class="progress-indicator">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">04</div>
+            <h3>Machine Learning</h3>
+            <ul class="skill-list">
+                <li>Supervised Learning</li>
+                <li>Unsupervised Learning</li>
+                <li>Model Evaluation</li>
+                <li>Feature Engineering</li>
+                <li>Deep Learning Basics</li>
+            </ul>
+            <div class="resources">
+                <a href="https://www.coursera.org/learn/machine-learning" target="_blank">🤖 ML Course (Andrew Ng)</a>
+                <a href="https://scikit-learn.org/stable/tutorial/" target="_blank">🔬 Scikit-learn Guide</a>
+            </div>
+            <div class="progress-indicator">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">05</div>
+            <h3>Advanced Topics</h3>
+            <ul class="skill-list">
+                <li>Deep Learning</li>
+                <li>Natural Language Processing</li>
+                <li>Computer Vision</li>
+                <li>Time Series Analysis</li>
+                <li>Big Data Tools</li>
+            </ul>
+            <div class="resources">
+                <a href="https://www.deeplearning.ai/" target="_blank">🧠 Deep Learning Specialization</a>
+                <a href="https://www.tensorflow.org/tutorials" target="_blank">📱 TensorFlow Guides</a>
+            </div>
+            <div class="progress-indicator">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">06</div>
+            <h3>Professional Skills</h3>
+            <ul class="skill-list">
+                <li>Project Portfolio</li>
+                <li>Kaggle Competitions</li>
+                <li>Technical Writing</li>
+                <li>Data Ethics</li>
+                <li>Industry Networking</li>
+            </ul>
+            <div class="resources">
+                <a href="https://www.kaggle.com/competitions" target="_blank">🏆 Kaggle Platform</a>
+                <a href="https://medium.com/towards-data-science" target="_blank">✍️ Data Science Blog</a>
+            </div>
+            <div class="progress-indicator">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

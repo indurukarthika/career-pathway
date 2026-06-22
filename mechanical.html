@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanical Engineer Career Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E84E10;
+            --secondary: #2C3E50;
+            --accent: #FFD700;
+            --bg: #1E1E1E;
+            --text: #FFFFFF;
+            --card: #2D2D2D;
+            --gear: #4A4A4A;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            background-image: 
+                radial-gradient(circle at 50% 50%, 
+                    var(--gear) 0%, 
+                    var(--gear) 1px, 
+                    transparent 1px
+                );
+            background-size: 30px 30px;
+        }
+
+        .header {
+            background: linear-gradient(45deg, var(--secondary), var(--bg));
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--primary);
+        }
+
+        .gear-decoration {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 15px solid var(--gear);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .gear-decoration::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-conic-gradient(
+                from 0deg,
+                var(--gear) 0deg 30deg,
+                transparent 30deg 60deg
+            );
+        }
+
+        .gear-decoration.left {
+            top: -50px;
+            left: -50px;
+        }
+
+        .gear-decoration.right {
+            bottom: -50px;
+            right: -50px;
+            animation-direction: reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 4em;
+            color: var(--text);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 3px 3px 0px var(--primary);
+        }
+
+        .subtitle {
+            color: var(--accent);
+            font-size: 1.5em;
+            margin-top: 20px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .roadmap-step {
+            background: var(--card);
+            padding: 30px;
+            position: relative;
+            border: 2px solid var(--gear);
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                100% calc(100% - 30px),
+                calc(100% - 30px) 100%,
+                0 100%
+            );
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary);
+        }
+
+        .step-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 3em;
+            color: var(--gear);
+            opacity: 0.5;
+        }
+
+        h3 {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.8em;
+            color: var(--primary);
+            margin: 0 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gear);
+        }
+
+        .skills {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skills li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(232, 78, 16, 0.1);
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills li::before {
+            content: '⚙️';
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tool-tag {
+            background: var(--gear);
+            color: var(--text);
+            padding: 8px 15px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9em;
+            border: 1px solid var(--primary);
+            clip-path: polygon(
+                0 0,
+                calc(100% - 10px) 0,
+                100% 50%,
+                calc(100% - 10px) 100%,
+                0 100%
+            );
+        }
+
+        .resources {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(232, 78, 16, 0.1);
+            border: 1px solid var(--gear);
+        }
+
+        .resources-title {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resources a {
+            color: var(--text);
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .resources a:hover {
+            color: var(--primary);
+            opacity: 1;
+            transform: translateX(10px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--secondary);
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            border-top: 5px solid var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .gear-decoration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="gear-decoration left"></div>
+        <div class="gear-decoration right"></div>
+        <div class="header-content">
+            <h1>Mechanical Engineer<br>Career Roadmap</h1>
+            <p class="subtitle">POWERING INNOVATION THROUGH DESIGN</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="roadmap-step">
+            <div class="step-number">01</div>
+            <h3>Foundation Sciences</h3>
+            <ul class="skills">
+                <li>Engineering Mathematics</li>
+                <li>Physics & Mechanics</li>
+                <li>Materials Science</li>
+                <li>Thermodynamics</li>
+                <li>Engineering Drawing</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">MATLAB</div>
+                <div class="tool-tag">AutoCAD</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">ESSENTIAL RESOURCES</div>
+                <a href="https://www.asme.org/" target="_blank">🔧 American Society of Mechanical Engineers</a>
+                <a href="https://www.imeche.org/" target="_blank">⚙️ Institution of Mechanical Engineers</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">02</div>
+            <h3>Design & Analysis</h3>
+            <ul class="skills">
+                <li>Machine Design</li>
+                <li>CAD/CAM Systems</li>
+                <li>Finite Element Analysis</li>
+                <li>Mechanical Systems</li>
+                <li>Design Optimization</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">SolidWorks</div>
+                <div class="tool-tag">ANSYS</div>
+                <div class="tool-tag">Fusion 360</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">DESIGN RESOURCES</div>
+                <a href="https://www.solidworks.com/education" target="_blank">🎨 SolidWorks Education</a>
+                <a href="https://www.autodesk.com/education" target="_blank">📐 Autodesk Education</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">03</div>
+            <h3>Manufacturing</h3>
+            <ul class="skills">
+                <li>Manufacturing Processes</li>
+                <li>Quality Control</li>
+                <li>CNC Programming</li>
+                <li>Production Planning</li>
+                <li>Lean Manufacturing</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">Mastercam</div>
+                <div class="tool-tag">GD&T</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">MANUFACTURING RESOURCES</div>
+                <a href="https://www.sme.org/" target="_blank">🏭 Society of Manufacturing Engineers</a>
+                <a href="https://www.quality.org/" target="_blank">📊 Chartered Quality Institute</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">04</div>
+            <h3>Thermal Systems</h3>
+            <ul class="skills">
+                <li>Heat Transfer</li>
+                <li>HVAC Systems</li>
+                <li>Energy Systems</li>
+                <li>Fluid Mechanics</li>
+                <li>Thermal Design</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">FLUENT</div>
+                <div class="tool-tag">EnergyPlus</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">THERMAL RESOURCES</div>
+                <a href="https://www.ashrae.org/" target="_blank">❄️ ASHRAE</a>
+                <a href="https://www.asme.org/topics/heat-transfer" target="_blank">🔥 ASME Heat Transfer</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">05</div>
+            <h3>Automation & Control</h3>
+            <ul class="skills">
+                <li>Control Systems</li>
+                <li>Robotics</li>
+                <li>PLC Programming</li>
+                <li>Mechatronics</li>
+                <li>Industrial Automation</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">LabVIEW</div>
+                <div class="tool-tag">Arduino</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">AUTOMATION RESOURCES</div>
+                <a href="https://www.isa.org/" target="_blank">🤖 International Society of Automation</a>
+                <a href="https://www.controleng.com/" target="_blank">⚡ Control Engineering</a>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">06</div>
+            <h3>Professional Development</h3>
+            <ul class="skills">
+                <li>PE License Preparation</li>
+                <li>Project Management</li>
+                <li>Industry Standards</li>
+                <li>Technical Documentation</li>
+                <li>Team Leadership</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">MS Project</div>
+                <div class="tool-tag">Six Sigma</div>
+            </div>
+            <div class="resources">
+                <div class="resources-title">PROFESSIONAL RESOURCES</div>
+                <a href="https://ncees.org/engineering/pe/" target="_blank">📜 NCEES PE Exam</a>
+                <a href="https://www.nspe.org/" target="_blank">👔 National Society of Professional Engineers</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2024 Mechanical Engineer Career Roadmap. All rights reserved.
+    </div>
+</body>
+</html>

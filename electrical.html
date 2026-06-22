@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Engineer Career Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D3748;
+            --secondary: #4A5568;
+            --accent: #3182CE;
+            --bg: #F7FAFC;
+            --text: #1A202C;
+            --card: #FFFFFF;
+            --border: #E2E8F0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--primary);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circuit-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 95%, var(--accent) 95%),
+                linear-gradient(0deg, transparent 95%, var(--accent) 95%);
+            background-size: 30px 30px;
+            opacity: 0.1;
+        }
+
+        h1 {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 2.5em;
+            margin: 0;
+            position: relative;
+        }
+
+        .subtitle {
+            color: var(--accent);
+            font-family: 'IBM Plex Mono', monospace;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .roadmap-step {
+            background: var(--card);
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--primary);
+            margin: 0 0 20px 0;
+            font-size: 1.4em;
+        }
+
+        .skills {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skills li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills li:last-child {
+            border-bottom: none;
+        }
+
+        .skills li::before {
+            content: '⚡';
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tool-tag {
+            background: var(--bg);
+            color: var(--secondary);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .roadmap-step {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="circuit-pattern"></div>
+        <h1>Electrical Engineer</h1>
+        <p class="subtitle">Career Development Path</p>
+    </div>
+
+    <div class="container">
+        <div class="roadmap-step">
+            <div class="step-number">01</div>
+            <h3>Fundamentals</h3>
+            <ul class="skills">
+                <li>Circuit Theory</li>
+                <li>Digital Electronics</li>
+                <li>Electromagnetic Fields</li>
+                <li>Power Systems</li>
+                <li>Signal Processing</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">SPICE</div>
+                <div class="tool-tag">MATLAB</div>
+                <div class="tool-tag">Multisim</div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">02</div>
+            <h3>Core Electronics</h3>
+            <ul class="skills">
+                <li>Analog Electronics</li>
+                <li>Microprocessors & Microcontrollers</li>
+                <li>PCB Design</li>
+                <li>Electronic Components</li>
+                <li>Semiconductor Devices</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">Arduino</div>
+                <div class="tool-tag">KiCad</div>
+                <div class="tool-tag">Eagle</div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">03</div>
+            <h3>Power Engineering</h3>
+            <ul class="skills">
+                <li>Power Generation</li>
+                <li>Transmission Systems</li>
+                <li>Distribution Networks</li>
+                <li>Power Electronics</li>
+                <li>Renewable Energy Systems</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">ETAP</div>
+                <div class="tool-tag">PowerWorld</div>
+                <div class="tool-tag">PSS/E</div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">04</div>
+            <h3>Control Systems</h3>
+            <ul class="skills">
+                <li>Feedback Control</li>
+                <li>PID Controllers</li>
+                <li>System Modeling</li>
+                <li>Industrial Automation</li>
+                <li>SCADA Systems</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">Simulink</div>
+                <div class="tool-tag">LabVIEW</div>
+                <div class="tool-tag">PLC Programming</div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">05</div>
+            <h3>Communications</h3>
+            <ul class="skills">
+                <li>Digital Communication</li>
+                <li>Wireless Systems</li>
+                <li>Network Protocols</li>
+                <li>RF Design</li>
+                <li>Antenna Theory</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">SDR</div>
+                <div class="tool-tag">GNU Radio</div>
+                <div class="tool-tag">Network Analyzer</div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">06</div>
+            <h3>Embedded Systems</h3>
+            <ul class="skills">
+                <li>Embedded C Programming</li>
+                <li>RTOS</li>
+                <li>IoT Development</li>
+                <li>Hardware Interfacing</li>
+                <li>Firmware Development</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">ARM</div>
+                <div class="tool-tag">FreeRTOS</div>
+                <div class="tool-tag">ESP32</div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">07</div>
+            <h3>Advanced Technologies</h3>
+            <ul class="skills">
+                <li>AI & Machine Learning</li>
+                <li>Smart Grid Technology</li>
+                <li>Electric Vehicles</li>
+                <li>Robotics Integration</li>
+                <li>Industry 4.0</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">TensorFlow</div>
+                <div class="tool-tag">ROS</div>
+                <div class="tool-tag">Industrial IoT</div>
+            </div>
+        </div>
+
+        <div class="roadmap-step">
+            <div class="step-number">08</div>
+            <h3>Professional Skills</h3>
+            <ul class="skills">
+                <li>Project Management</li>
+                <li>Technical Documentation</li>
+                <li>Safety Standards</li>
+                <li>Team Leadership</li>
+                <li>Professional Certification</li>
+            </ul>
+            <div class="tools">
+                <div class="tool-tag">PE License</div>
+                <div class="tool-tag">IEEE</div>
+                <div class="tool-tag">IEC Standards</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

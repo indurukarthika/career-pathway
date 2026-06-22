@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Career Roadmap</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #0a192f;
+            margin: 0;
+            padding: 0;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+                url("https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3");
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            color: #64ffda;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #64ffda;
+            text-align: center;
+            margin-top: 30px;
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.3);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        .roadmap-step {
+            background-color: rgba(17, 34, 64, 0.95);
+            border: 1px solid #64ffda;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(100, 255, 218, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #64ffda;
+            box-shadow: 0 0 15px #64ffda;
+        }
+
+        .roadmap-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(100, 255, 218, 0.2);
+            background-color: rgba(17, 34, 64, 0.98);
+        }
+
+        .roadmap-step h3 {
+            color: #64ffda;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .roadmap-step p {
+            color: #8892b0;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .resources {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: rgba(100, 255, 218, 0.1);
+            border-left: 5px solid #64ffda;
+            border-radius: 5px;
+        }
+
+        .resources a {
+            color: #64ffda;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .resources a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+        }
+
+        .arrow {
+            font-size: 3em;
+            text-align: center;
+            margin: 20px 0;
+            color: #64ffda;
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.3);
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 1em;
+            text-align: center;
+            color: #8892b0;
+            padding-bottom: 20px;
+        }
+
+        .highlight {
+            color: #ff79c6;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(100, 255, 218, 0.1);
+            color: #64ffda;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .roadmap-step {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cybersecurity Career Roadmap</h1>
+
+    <div class="container">
+        <div class="roadmap-step">
+            <h3>Step 1: Foundation Knowledge</h3>
+            <p>Build strong fundamentals in computer science and networking<br>
+                ✅ Learn computer networking fundamentals (TCP/IP, DNS, HTTP)<br>
+                ✅ Master operating systems (Linux, Windows)<br>
+                ✅ Learn basic programming (Python, Bash scripting)<br>
+                ✅ Understand basic cybersecurity concepts<br>
+                ✅ Study computer architecture and systems</p>
+            <div class="resources">
+                🎥 <a href="https://www.coursera.org/learn/computer-networking" target="_blank">Computer Networking (Coursera)</a><br>
+                📘 <a href="https://www.cybrary.it/" target="_blank">Cybrary Free Courses</a><br>
+                💻 <a href="https://www.linux.org/" target="_blank">Linux Documentation</a>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="roadmap-step">
+            <h3>Step 2: Technical Skills Development</h3>
+            <p>Master essential cybersecurity tools and techniques<br>
+                ✅ Learn security tools (Wireshark, Nmap, Metasploit)<br>
+                ✅ Practice on virtual labs (VulnHub, HackTheBox)<br>
+                ✅ Study cryptography basics<br>
+                ✅ Learn about firewalls and security appliances<br>
+                ✅ Master penetration testing basics</p>
+            <div class="resources">
+                🎯 <a href="https://www.hackthebox.eu/" target="_blank">HackTheBox</a><br>
+                🛡️ <a href="https://www.vulnhub.com/" target="_blank">VulnHub</a><br>
+                📚 <a href="https://portswigger.net/web-security" target="_blank">Web Security Academy</a>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="roadmap-step">
+            <h3>Step 3: Certifications</h3>
+            <p>Obtain industry-recognized certifications<br>
+                ✅ CompTIA Security+<br>
+                ✅ Certified Ethical Hacker (CEH)<br>
+                ✅ CISSP (after gaining experience)<br>
+                ✅ OSCP for penetration testing<br>
+                ✅ Cloud security certifications (AWS, Azure)</p>
+            <div class="resources">
+                📜 <a href="https://www.comptia.org/certifications/security" target="_blank">CompTIA Security+</a><br>
+                🎓 <a href="https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/" target="_blank">CEH Certification</a>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="roadmap-step">
+            <h3>Step 4: Specialization</h3>
+            <p>Choose and master a specific domain<br>
+                <span class="tag">Penetration Testing</span>
+                <span class="tag">Incident Response</span>
+                <span class="tag">Malware Analysis</span>
+                <span class="tag">Cloud Security</span>
+                <span class="tag">Application Security</span>
+                <span class="tag">Security Architecture</span></p>
+            <div class="resources">
+                🔍 <a href="https://www.offensive-security.com/" target="_blank">Offensive Security Courses</a><br>
+                🛡️ <a href="https://www.sans.org/cyber-security-courses/" target="_blank">SANS Courses</a>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="roadmap-step">
+            <h3>Step 5: Practical Experience</h3>
+            <p>Gain hands-on experience and build portfolio<br>
+                ✅ Participate in bug bounty programs<br>
+                ✅ Contribute to open-source security tools<br>
+                ✅ Build a home lab for testing<br>
+                ✅ Write security research blogs<br>
+                ✅ Participate in CTF competitions</p>
+            <div class="resources">
+                🐛 <a href="https://hackerone.com/" target="_blank">HackerOne</a><br>
+                🏆 <a href="https://ctftime.org/" target="_blank">CTF Time</a>
+            </div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="roadmap-step">
+            <h3>Step 6: Career Growth</h3>
+            <p>Advance your career and stay updated<br>
+                ✅ Join professional networks (ISACA, ISC2)<br>
+                ✅ Attend security conferences (BlackHat, DefCon)<br>
+                ✅ Mentor others and share knowledge<br>
+                ✅ Stay updated with latest threats and technologies<br>
+                ✅ Consider management roles or starting a security consultancy</p>
+            <div class="resources">
+                🌐 <a href="https://www.isaca.org/" target="_blank">ISACA Membership</a><br>
+                🎪 <a href="https://www.blackhat.com/" target="_blank">BlackHat Conference</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 Cybersecurity Career Roadmap. All rights reserved.
+    </div>
+
+</body>
+</html>
